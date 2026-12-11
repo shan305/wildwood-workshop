@@ -1,0 +1,29 @@
+# id | display name | left | near | right | far | spawn x | spawn z
+world|fernlight-1|Fernlight Glade|-21|-17|21|17|0|12
+# id | name | species | character description | hex color | speed
+animal|fox|Fenn|Red fox|A curious trail finder with bright ears and a bushy tail.|d86a37|6
+animal|rabbit|Pip|Cottontail rabbit|A quick hopper who loves looking for patterns.|c2a693|6.6
+animal|turtle|Tansy|Box turtle|A steady explorer with a shell full of stories.|86a653|5.4
+# id | left | near | right | far | quest needed to open (empty means solid)
+barrier|creek-west|-21|-2|-2|0|
+barrier|creek-east|2|-2|21|0|
+barrier|bridge-gate|-2|-2|2|0|bridge
+barrier|fern-pond|-14|5|-9|10|
+barrier|basalt-rocks|10|5|14|8|
+barrier|north-pond|7|-13|13|-8|
+# id | kind | name | x | z | reach | journal text
+object|welcome|sign|Trailhead|0|9|2.2|Welcome to Fernlight Glade! Follow the posts and open your journal to track your discoveries.
+object|cedar|sample|Cedar bundle|-7|8|1.9|Cedar is a tree. A fallen branch is still useful to small animals that use it as shelter.
+object|willow|sample|Willow bundle|6|5|1.9|Willows often grow near water. Their flexible branches can bend without breaking.
+object|maple|sample|Maple bundle|-6|2|1.9|Maple leaves can change color as days grow shorter in autumn.
+object|bridge-post|station|Bridge workshop|0|2.2|2.1|The keeper has set out three bundles for repairing the footbridge.
+object|tracks|station|Tracks station|-8|-8|2.1|Look closely at the outline of each print.
+object|water|station|Pond station|6|-11|2.1|The pond is a good place to observe the water cycle.
+object|lookout|landmark|Fernlight lookout|0|-14|2.2|From this ridge you can see both halves of the glade.
+object|ferns|landmark|Fern hollow|-16|3|2.2|Ferns make spores instead of seeds. Look for their curled young leaves.
+object|stone|landmark|Basking stone|16|-5|2.2|Some turtles bask on sunny rocks to warm their bodies.
+object|north-sign|sign|North bank|0|-5|2.2|The animal tracks are to the west. The pond station is to the east.
+# id | name | station | question | comma-separated samples | prerequisite quest | reward
+quest|bridge|Mend the bridge|bridge-post|planks|cedar,willow,maple||The bridge opens. You can cross to the north bank.
+quest|tracks|Tracks in the mud|tracks|webbed||bridge|You earned the Animal Tracker stamp.
+quest|pond|A pond in the sun|water|vapor||bridge|You earned the Water Scientist stamp.

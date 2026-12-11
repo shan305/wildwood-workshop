@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#203b35">
+    <title>Wildwood Workshop</title>
+  </head>
+  <body>
+    <main class="app">
+      <section class="viewport" aria-label="Fernlight Glade game">
+        <div id="scene" class="scene"></div>
+        <header class="toolbar">
+          <div class="brand">
+            <strong>Wildwood Workshop</strong>
+            <span id="location">Fernlight Glade</span>
+          </div>
+          <nav id="actions" aria-label="Game actions" hidden>
+            <button id="journal-button" type="button">Journal</button>
+            <button id="save-button" type="button">Save</button>
+            <button id="camp-button" type="button">Camp</button>
+          </nav>
+        </header>
+        <aside id="objective" class="objective panel" hidden></aside>
+        <div id="toast" class="toast panel" role="status" aria-atomic="true" hidden>
+          <strong id="toast-title"></strong>
+          <span id="toast-text"></span>
+          <button id="toast-close" type="button" aria-label="Dismiss message">×</button>
+        </div>
+        <div id="touch" class="touch" aria-label="Movement controls" hidden>
+          <button type="button" data-move="up" aria-label="Move north">↑</button>
+          <button type="button" data-move="left" aria-label="Move west">←</button>
+          <button type="button" data-move="down" aria-label="Move south">↓</button>
+          <button type="button" data-move="right" aria-label="Move east">→</button>
+        </div>
+        <button class="interact" id="interact" type="button" hidden></button>
+        <p id="controls" class="controls" hidden>Move with WASD or arrows · E to interact · J for journal</p>
+        <section id="camp" class="camp">
+          <div class="camp-content">
+            <p class="location-label">Fernlight Glade</p>
+            <h1>Wildwood<br>Workshop</h1>
+            <p id="camp-message" role="status">Getting the trail ready…</p>
+            <button id="continue" class="primary" type="button" hidden>Continue saved adventure</button>
+            <button id="resume" class="primary" type="button" hidden>Return to the glade</button>
+            <div id="animals" class="animals"></div>
+          </div>
+        </section>
+      </section>
+
+      <dialog id="quiz" aria-labelledby="quiz-prompt">
+        <p id="quiz-topic" class="location-label"></p>
+        <h2 id="quiz-prompt"></h2>
+        <div id="choices" class="choices"></div>
+        <p id="quiz-clue" class="quiz-clue" role="status"></p>
+        <button id="quiz-close" class="secondary" type="button">Back to exploring</button>
+      </dialog>
+
+      <dialog id="journal" aria-labelledby="journal-title">
+        <header class="dialog-header">
+          <h2 id="journal-title">Field journal</h2>
+          <button id="journal-close" class="secondary" type="button">Close</button>
+        </header>
+        <div id="journal-content"></div>
+      </dialog>
+      <dialog id="replace" aria-labelledby="replace-title">
+        <h2 id="replace-title">Start a new adventure?</h2>
+        <p id="replace-message"></p>
+        <div class="dialog-actions">
+          <button id="replace-cancel" class="secondary" type="button">Keep exploring</button>
+          <button id="replace-confirm" class="primary" type="button">Start new adventure</button>
+        </div>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

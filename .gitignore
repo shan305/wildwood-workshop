@@ -1,0 +1,8 @@
+/build/
+/.toolchain/
+/web/node_modules/
+/web/dist/
+/web/public/engine/
+/web/test-results/
+/web/playwright-report/
+.DS_Store

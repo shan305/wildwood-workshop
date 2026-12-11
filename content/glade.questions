@@ -1,0 +1,4 @@
+# id | topic | prompt | choice 0 | choice 1 | choice 2 | correct choice | clue | explanation
+question|planks|Everyday math|There are 3 bundles with 4 boards in each. How many boards are there altogether?|7 boards|12 boards|16 boards|1|Count by fours once for each bundle.|Three equal groups of four make twelve boards. You can add 4 + 4 + 4.
+question|webbed|Animals|One print has three toes with a wide web between them. Which animal is the most likely visitor?|Red fox|Cottontail rabbit|Duck|2|Think of an animal that uses its feet like paddles.|Many ducks have webbed feet. The skin between their toes helps them push against water as they swim.
+question|vapor|Science|On a warm day some pond water becomes a gas and mixes into the air. What is this called?|Evaporation|Freezing|Condensation|0|Look for the name of a liquid turning into a gas.|During evaporation, liquid water becomes water vapor. This can happen at the surface of a pond.
