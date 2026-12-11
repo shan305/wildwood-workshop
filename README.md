@@ -4,10 +4,17 @@ A playable 3D adventure set in Fernlight Glade. Choose Fenn the red fox, Pip the
 
 ## Play locally
 
-Run these commands from the repository root. CMake 3.20+, a C++20 compiler, Node.js 20+, and Emscripten are required. The local workspace is already set up with CMake 3.31.6 and Emscripten 4.0.23. The environment script finds those copies. If you move the repo, either set `WORKSHOP_TOOLS` to their parent directory or activate your own toolchain before running the commands.
+Install [CMake](https://cmake.org/download/) 3.20 or later, a C++20 compiler, [Node.js](https://nodejs.org/) 20 or later with npm, and Python 3. Install and activate the [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html). The project was built with Emscripten 4.0.23. For a fresh SDK checkout, run these commands from its directory on macOS or Linux:
 
 ```sh
-source scripts/toolchain-env.sh
+./emsdk install 4.0.23
+./emsdk activate 4.0.23
+source ./emsdk_env.sh
+```
+
+From the root of your Wildwood Workshop clone, in the same shell:
+
+```sh
 npm --prefix web ci
 scripts/build-wasm.sh
 npm --prefix web run dev
@@ -26,7 +33,7 @@ python3 scripts/loc.py
 
 The check script runs the native C++ build and CTest suites, checks quest reachability, compiles WebAssembly, tests the WebAssembly bridge and browser utilities with Node, and creates the TypeScript/Vite production build in `web/dist`.
 
-The local Apple system compiler is older than its installed SDK. On Apple Silicon the native build script uses the active Emscripten LLVM with an explicit native target if `CXX` is unset. Set `CXX` to use a matching system or Homebrew compiler instead, and clear the corresponding CMake build directory when switching compilers.
+On Apple Silicon, the native check uses the active Emscripten LLVM by default. Set `CXX` before running the checks to select a native compiler that matches your installed SDK. If changing compilers in an existing checkout, remove the corresponding generated CMake build directory before configuring again.
 
 For the optional Playwright suite:
 
@@ -63,3 +70,7 @@ Content files are UTF-8 pipe-delimited records. A leading `#` marks a comment. T
 Save compatibility depends on stable world and object IDs. Change the world ID for incompatible edits such as deleting existing quest IDs or significantly altering collision geometry. Adding question text or changing hints does not require a save version change.
 
 The first area uses simple original geometry. Mechanical transformations, enemy encounters, open-world expansion, and procedural quests are deferred.
+
+## License
+
+Wildwood Workshop is released under the [MIT License](LICENSE).

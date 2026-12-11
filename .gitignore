@@ -6,3 +6,13 @@
 /web/test-results/
 /web/playwright-report/
 .DS_Store
+
+# Local environment and editor files
+.env
+.env.*
+.direnv/
+.idea/
+.vscode/
+*.user
+*.swp
+Thumbs.db
